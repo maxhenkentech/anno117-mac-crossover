@@ -148,6 +148,23 @@ Check the newest game log in `…/Bottles/<YourBottle>/drive_c/users/crossover/D
 
 If you set `"DisableStreamlineSDK": true` in `engine.ini` as a workaround, set it back to `false`.
 
+### Game (Ubisoft Connect version) crashes at startup or right after switching to fullscreen, even with the fix and MetalFX set up?
+
+This is a known problem with **Ubisoft Connect cloud saves / existing savegames**, not with the fix. Symptoms: the NVIDIA popup shows, the window appears, then the game dies with an access violation (`EXCEPTION 0xc0000005` in `ags_shim.log`) or `D3D12 Error: return code 0x80004005, call: m_SwapChain->ResizeTarget(...)`. Several testers got the game running by doing this:
+
+1. **Back up your saves.** They're in the bottle under `drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/savegames/`.
+2. In Ubisoft Connect, open the launcher settings (the menu bar icon works while the game is starting) and **turn off cloud save synchronization**.
+3. Delete the save files from the `savegames/` folder, then launch the game again.
+
+Once the game starts you can try copying your backed-up saves back in. This is how the Ubisoft launcher handles saves under Wine; it's outside what the fix can change.
+
+### In-game resolution change stretches the picture outside the screen?
+
+Changing the resolution inside the game (for example 5K to 4K) can make the image stretch past the real screen size. This is a known issue. Two things to try:
+
+1. **Turn on High Resolution Mode for the bottle.** In CrossOver, select the bottle → **Wine Configuration** → **Graphics** → tick **High Resolution Mode** (this is Wine's `RetinaMode`). This works for the maintainer, and Anno 117 runs correctly at native resolution in a bottle with it on. The same stretching also shows up in Anno 1800 when it's off. We haven't confirmed it on the bottle of the person who reported this, so please tell us if it helps.
+2. Set the resolution in `engine.ini` instead of in the game (see [Fullscreen](#fullscreen)) and restart the game.
+
 ### "Failed to retrieve the DXGI adapter" (-1213) after plugging in or removing a display?
 
 If you connect or disconnect a monitor while CrossOver or Steam is running in the bottle, the game can fail with `Window system initialization failed. Monitor information will be unavailable!` and then `-1213`. Quit Steam / Ubisoft Connect and CrossOver completely, then start them again.

@@ -63,6 +63,12 @@ Steam offers **Backup & Rebuild Prefix** after you switch tools (saves are kept)
 "game is running", kill leftover Wine processes (`winedevice.exe`, `wineserver`) and retry.
 Afterwards confirm the overrides from step 2 are still in `user.reg`.
 
+### Crash after the window opens? Check cloud saves
+If the game still crashes after the NVIDIA popup (access violation, or `ResizeTarget` error 0x80004005),
+Ubisoft cloud saves are the likely cause. Open the Ubisoft launcher settings **while the NVIDIA popup is
+showing** (usually through the menu bar icon), turn off cloud saves, then back up and delete the files in
+the prefix's `savegames/` folder. See the README troubleshooting section for details.
+
 ### 5. Force D3DMetal and show the FPS HUD
 Create `~/Library/Application Support/notproton/defaults-rosetta`:
 
